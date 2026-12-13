@@ -52,6 +52,12 @@ def test_as_1d_float_array_rejects_nonreal_input(data):
         as_1d_float_array(data)
 
 
+@pytest.mark.parametrize("data", [1.0, {"first": 1.0}])
+def test_as_1d_float_array_rejects_scalar_and_mapping(data):
+    with pytest.raises(TypeError, match="data"):
+        as_1d_float_array(data)
+
+
 def test_as_1d_float_array_rejects_datetime_input():
     with pytest.raises(TypeError, match="data"):
         as_1d_float_array(np.array(["2026-01-01"], dtype="datetime64[D]"))
@@ -95,12 +101,28 @@ def test_validate_sample_size_checks_minimum_and_type():
         validate_sample_size(2.0)
 
 
+def test_validate_sample_size_rejects_invalid_minimum_and_name():
+    with pytest.raises(ValueError, match="minimum"):
+        validate_sample_size(2, minimum=0)
+    with pytest.raises(ValueError, match="parameter_name"):
+        validate_sample_size(2, parameter_name=" ")
+
+
 def test_validate_counts_checks_relationship_and_types():
     validate_counts(2, 5)
     with pytest.raises(ValueError, match="successes"):
         validate_counts(6, 5)
     with pytest.raises(TypeError, match="n"):
         validate_counts(2, 5.0)
+
+
+@pytest.mark.parametrize(
+    ("successes", "n", "parameter"),
+    [(-1, 5, "successes"), (0, 0, "n")],
+)
+def test_validate_counts_rejects_negative_or_empty_counts(successes, n, parameter):
+    with pytest.raises(ValueError, match=parameter):
+        validate_counts(successes, n)
 
 
 def test_validated_normalizes_arguments_before_call():
@@ -118,3 +140,16 @@ def test_validated_uses_the_decorated_parameter_name():
 
     with pytest.raises(ValueError, match="sample"):
         sample_size([np.nan])
+
+
+def test_validated_rejects_unknown_parameter_name():
+    with pytest.raises(ValueError, match="missing"):
+
+        @validated(missing=validate_alpha)
+        def sample_size(data):
+            return data
+
+
+def test_validated_rejects_non_callable_validator():
+    with pytest.raises(TypeError, match="validator"):
+        validated(data=1)

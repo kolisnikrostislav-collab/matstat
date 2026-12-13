@@ -1,6 +1,7 @@
 # statistics-python: Specification
 
-**Status:** FINAL v1.0, approved by both team members.
+**Status:** FINAL v1.1, approved by both team members.
+**Revision:** v1.1 records tuple-valued step results and the public validator names.
 **Course:** Special Programming Languages
 **Topic:** Library for solving mathematical statistics problems with step-by-step display of intermediate calculations
 **Team:** Member A: Rostyslav. Member B: Yaroslav.
@@ -39,9 +40,9 @@ from statistics_python.hypothesis import t_test_mean
 sample = [5.1, 4.9, 5.4, 5.6, 5.0, 5.3, 5.2, 4.8]
 result = t_test_mean(sample, mu0=5.0, alternative="two-sided", alpha=0.05)
 
-print(result.statistic)     # final test statistic
-print(result.reject_null)   # decision
-result.show()               # full step-by-step calculation
+print(result.statistic)  # final test statistic
+print(result.reject_null)  # decision
+result.show()  # full step-by-step calculation
 ```
 
 ## 4. Requirements
@@ -137,16 +138,17 @@ The package is named `statistics_python` rather than `statistics` so that it doe
 ```python
 @dataclass(frozen=True)
 class Step:
-    title: str                  # e.g. "Sample mean"
-    formula: str | None         # e.g. "x̄ = (1/n) Σ xᵢ"
-    substitution: str | None    # e.g. "(1/8) · (5.1 + 4.9 + ... + 4.8)"
+    title: str  # e.g. "Sample mean"
+    formula: str | None  # e.g. "x̄ = (1/n) Σ xᵢ"
+    substitution: str | None  # e.g. "(1/8) · (5.1 + 4.9 + ... + 4.8)"
     value: float | str | tuple[float, ...] | None  # intermediate result
     note: str | None = None
 
 
 class StepLog:
-    def add(self, title: str, *, formula=None, substitution=None,
-            value=None, note=None) -> None: ...
+    def add(
+        self, title: str, *, formula=None, substitution=None, value=None, note=None
+    ) -> None: ...
     def __iter__(self) -> Iterator[Step]: ...
     def __len__(self) -> int: ...
     def to_text(self) -> str: ...
@@ -181,6 +183,12 @@ class TestResult(Result):
 ```
 
 For `TestResult`, `value` equals `statistic`. For `ConfidenceInterval`, `value` is the point estimate.
+
+The public validation helpers in `statistics_python.core.validation` are
+`as_1d_float_array`, `validate_alpha`, `validate_confidence`,
+`validate_alternative`, `validate_sample_size`, `validate_counts`, and
+`validated`. The `validate_*` prefix is the naming convention for validator
+functions.
 
 ### 5.5 Public API
 
