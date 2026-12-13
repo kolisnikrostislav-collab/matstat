@@ -140,7 +140,7 @@ class Step:
     title: str                  # e.g. "Sample mean"
     formula: str | None         # e.g. "x̄ = (1/n) Σ xᵢ"
     substitution: str | None    # e.g. "(1/8) · (5.1 + 4.9 + ... + 4.8)"
-    value: float | str | None   # intermediate result
+    value: float | str | tuple[float, ...] | None  # intermediate result
     note: str | None = None
 
 
