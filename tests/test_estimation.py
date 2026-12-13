@@ -17,9 +17,14 @@ PROPORTION_CASES = ((9, 25), (3, 10))
 
 
 def assert_result_has_consistent_log(result):
-    """Check that a result has steps and ends with its reported value."""
+    """Check that a result has ordered calculation steps and a matching final value."""
     steps = tuple(result.steps)
-    assert steps
+    assert len(steps) >= 2
+    for step in steps:
+        assert step.title.strip()
+        assert step.formula and step.formula.strip()
+        assert step.substitution and step.substitution.strip()
+        assert step.value is not None
     assert steps[-1].value == result.value
 
 
@@ -148,6 +153,7 @@ def test_variance_ci_requires_at_least_two_observations():
         (-1, 25, ValueError),
         (26, 25, ValueError),
         (1, 0, ValueError),
+        (1, -1, ValueError),
     ],
 )
 @pytest.mark.parametrize("function", [proportion_estimate, proportion_ci])
@@ -165,6 +171,8 @@ def test_proportion_functions_reject_invalid_counts(function, successes, n, exce
     [
         (0.0, ValueError),
         (1.0, ValueError),
+        (-0.1, ValueError),
+        (1.1, ValueError),
         (float("nan"), ValueError),
         (float("inf"), ValueError),
         ("0.95", TypeError),
@@ -183,6 +191,7 @@ def test_interval_functions_validate_confidence(function, confidence, exception)
     [
         ("2.4", TypeError),
         (-1, ValueError),
+        (float("nan"), ValueError),
         (float("inf"), ValueError),
     ],
 )
