@@ -1,7 +1,7 @@
 # statistics-python: Specification
 
-**Status:** FINAL v1.1, approved by both team members.
-**Revision:** v1.1 records tuple-valued step results and the public validator names.
+**Status:** FINAL v1.2, approved by both team members.
+**Revision:** v1.2 uses the public UCI dataset 519 in the notebook (section 11, item 6). v1.1 records tuple-valued step results and the public validator names.
 **Course:** Special Programming Languages
 **Topic:** Library for solving mathematical statistics problems with step-by-step display of intermediate calculations
 **Team:** Member A: Rostyslav. Member B: Yaroslav.
@@ -302,7 +302,7 @@ Both members review each other's pull requests. Both members keep their own prom
 3. Quartiles use linear interpolation (NumPy standard method).
 4. The default proportion interval is the Wilson method.
 5. The library accepts pandas Series as input in addition to lists and NumPy arrays.
-6. The notebook uses a dataset collected by the team from real observations. The collection method and the data source are described in the notebook. Simulated or randomly generated data is not used.
+6. The notebook uses the public dataset "Heart Failure Clinical Records" (UCI Machine Learning Repository, ID 519, DOI 10.24432/C5Z89R, licensed under CC BY 4.0), containing 299 patient records, 12 clinical features, a binary target (DEATH_EVENT), and no missing values. The source, the original study, and the collection description are given in the notebook and the README. Simulated or randomly generated data is not used.
 7. License: MIT.
 
 ## 12. Acceptance criteria
